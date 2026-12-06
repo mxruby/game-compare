@@ -1,0 +1,349 @@
+.tierlist-page {
+  padding-top: 48px;
+  padding-bottom: 84px;
+}
+.tierlist-intro {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+.tierlist-intro h1 {
+  margin-bottom: 14px;
+}
+.tierlist-intro h1 span {
+  color: #f5c542;
+}
+.tierlist-lead,
+.tierlist-hint,
+.unassigned-description {
+  color: #aeb4bf;
+}
+.tierlist-manager {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #303540;
+  border-radius: 14px;
+  background: #1b1f27;
+}
+.tierlist-manager__select {
+  display: grid;
+  flex: 1;
+  max-width: 480px;
+  gap: 7px;
+  color: #c4c9d2;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tierlist-manager select,
+.tier-move-select {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #3a414d;
+  border-radius: 8px;
+  background: #111318;
+  color: #f1f1f1;
+  font: inherit;
+}
+.tierlist-manager__actions {
+  display: flex;
+  gap: 10px;
+}
+.tier-button {
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+.tier-button--primary {
+  background: #f5c542;
+  color: #111318;
+}
+.tier-button--primary:hover {
+  background: #ffda68;
+}
+.tier-button--quiet {
+  border-color: #3a414d;
+  background: transparent;
+  color: #c4c9d2;
+}
+.tier-button--quiet:hover {
+  border-color: #f5c542;
+  color: #f5c542;
+}
+.tier-button:focus-visible,
+.tier-icon-button:focus-visible,
+.tierlist-manager select:focus-visible,
+.tier-move-select:focus-visible {
+  outline: 2px solid #f5c542;
+  outline-offset: 3px;
+}
+.tierlist-workspace {
+  margin-top: 36px;
+}
+.tierlist-heading,
+.unassigned-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.tierlist-heading h2,
+.unassigned-heading h2 {
+  margin: 0;
+}
+.tierlist-name-editor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tierlist-name-editor h2 {
+  cursor: text;
+}
+.tierlist-name-editor h2:focus-visible {
+  outline: 2px solid #f5c542;
+  outline-offset: 4px;
+}
+.tier-icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #3a414d;
+  border-radius: 8px;
+  background: #1b1f27;
+  color: #f5c542;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.tierlist-hint {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+}
+.tierlist-progress,
+.unassigned-count {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 1px solid #514522;
+  border-radius: 999px;
+  color: #f5c542;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.tier-rows {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.tier-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  min-height: 112px;
+  overflow: hidden;
+  border: 1px solid #343b48;
+  border-radius: 12px;
+  background: #1b1f27;
+}
+.tier-row__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: var(--tier-color);
+  color: #111318;
+}
+.tier-row__letter {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font: 700 1.7rem/1 "Oswald", sans-serif;
+}
+.tier-row__name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tier-row__drop {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  transition: background 0.15s ease;
+}
+.tier-row__drop.is-over,
+.game-pool.is-over {
+  background: rgba(245, 197, 66, 0.09);
+  outline: 2px dashed #f5c542;
+  outline-offset: -4px;
+}
+.tier-row__empty {
+  color: #737b89;
+  font-size: 0.86rem;
+}
+.tier-game {
+  display: flex;
+  width: min(230px, 100%);
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid #3a414d;
+  border-radius: 9px;
+  background: #222731;
+  cursor: grab;
+}
+.tier-game:active {
+  cursor: grabbing;
+}
+.tier-game[aria-grabbed="true"] {
+  opacity: 0.45;
+}
+.tier-game__cover {
+  width: 54px;
+  height: 62px;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: #111318;
+  object-fit: cover;
+}
+.tier-game__details {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 7px;
+}
+.tier-game__title {
+  overflow-wrap: anywhere;
+  color: #f1f1f1;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tier-game__move {
+  justify-self: start;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #f5c542;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+.tier-move-select {
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 7px;
+  font-size: 0.76rem;
+}
+.unassigned-section {
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid #303540;
+  border-radius: 14px;
+  background: #1b1f27;
+}
+.unassigned-heading {
+  margin-bottom: 8px;
+}
+.unassigned-heading h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.unassigned-description {
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+}
+.game-pool {
+  display: flex;
+  min-height: 112px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed #3a414d;
+  border-radius: 10px;
+}
+.game-pool:empty::before {
+  content: "Все игры распределены по уровням";
+  align-self: center;
+  margin: auto;
+  color: #737b89;
+  font-size: 0.9rem;
+}
+.tierlist-feedback {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: #f5c542;
+  font-size: 0.88rem;
+}
+.tierlist-feedback.is-error {
+  color: #ff8585;
+}
+.tierlist-empty {
+  padding: 24px;
+  color: #aeb4bf;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .tierlist-page {
+    padding-top: 34px;
+    padding-bottom: 60px;
+  }
+  .tierlist-manager {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px;
+  }
+  .tierlist-manager__select {
+    max-width: none;
+  }
+  .tierlist-manager__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tierlist-heading,
+  .unassigned-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .tierlist-progress {
+    align-self: flex-start;
+  }
+  .tier-row {
+    grid-template-columns: 1fr;
+  }
+  .tier-row__label {
+    min-height: 66px;
+    padding: 9px 13px;
+  }
+  .tier-row__letter {
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+  .tier-row__drop {
+    min-height: 82px;
+  }
+  .tier-game {
+    width: 100%;
+  }
+  .unassigned-section {
+    padding: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier-button,
+  .tier-row__drop {
+    transition: none;
+  }
+}

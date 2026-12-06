@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="GameCompare — платформа для ознакомления, оценки и сравнения компьютерных игр.">
+
+    <title>GameCompare — сравнение компьютерных игр</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="assets/images/favicon.svg">
+
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Подключение внешней таблицы стилей -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+        <!-- Адаптивная шапка с CSS-бургером -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="#top" aria-label="GameCompare — на главную">
+                GAME<span>COMPARE</span>
+            </a>
+
+            <input class="menu-toggle" type="checkbox" id="menu-toggle"
+                   aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию">
+                <span class="burger__line"></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="tierlist.html">Тир-листы</a></li>
+                    <li><a href="tournament.html">Турниры</a></li>
+                    <li><a href="#rating">Оценивание</a></li>
+                    <li><a href="#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Уникальное содержимое главной страницы -->
+    <main class="container">
+
+        <!-- Приветственная секция -->
+        <section class="hero" id="top-section">
+            <div class="hero-content">
+                <p class="eyebrow">Твоя игровая аналитика</p>
+                <h1>Сравнивай. Оценивай. <span>Выбирай.</span></h1>
+
+                <p class="hero-description">
+                    GameCompare — платформа для всех любителей компьютерных игр,
+                    которая позволяет <strong>оценивать, сравнивать и изучать</strong>
+                    игровые проекты.
+                </p>
+
+                <p>
+                    Здесь каждая игра получает собственную оценку,
+                    основанную на шести критериях. Узнай, какие игры
+                    действительно заслуживают внимания!
+                </p>
+
+                <a class="button-link" href="catalog.html">Исследовать каталог</a>
+            </div>
+
+            <div class="hero-visual">
+                <img class="hero-image"
+                     src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1000&h=650&fit=crop"
+                     alt="Игровая станция с монитором и компьютерным оборудованием"
+                     width="1000"
+                     height="650">
+                <div class="hero-badge" aria-label="Количество игр в каталоге">
+                    <span id="games-count">—</span>
+                    <small>игр в каталоге</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Информация о проекте -->
+        <section class="content-section" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">Знакомство</p>
+                <h2>О проекте</h2>
+            </div>
+
+            <article class="info-card">
+                <h3>Наша концепция</h3>
+                <p>
+                    Современная игровая индустрия предлагает огромное количество
+                    разнообразных проектов. Однако выбрать действительно интересную
+                    игру среди множества вариантов бывает непросто.
+                </p>
+                <p>
+                    <strong>GameCompare</strong> решает эту задачу, предоставляя
+                    инструменты для анализа и сравнения компьютерных игр.
+                    Мы считаем, что оценка должна учитывать не только графику,
+                    но и игровой процесс, сюжет, музыку и атмосферу.
+                </p>
+                <p>
+                    Результат оценки — это не просто число, а
+                    <em>совокупность впечатлений</em> от игры.
+                </p>
+            </article>
+        </section>
+
+        <!-- Каталог игр -->
+        <section class="content-section" id="catalog">
+            
+            <!-- Адаптивная галерея: карточки располагаются с помощью Flexbox -->
+            <div class="game-gallery-heading">
+                <div>
+                    <p class="eyebrow">Выбор редакции</p>
+                    <h3>Игры для знакомства</h3>
+                </div>
+                <a class="gallery-note" href="catalog.html">Весь каталог →</a>
+            </div>
+
+            <div class="game-gallery" aria-label="Галерея компьютерных игр">
+                <article class="game-card">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/ss_d5b6edd94e77ba6db31c44d8a3c09d807ab27751.1920x1080.jpg?t=1776125684"
+                         alt="Hollow Knight" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">Метроидвания · Экшен</p>
+                        <h3>Hollow Knight</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2017</span></div>
+                    
+                        <a class="game-card__link" href="game.html?id=hollow-knight">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="https://cdn2.unrealengine.com/Diesel%2Fproduct%2FOuterwilds%2FGallery%2FOuterwilds_EscapePod_Gallery_2580x1450-2580x1450-3b2efac58eae3f8a747faa8a1a84508de12f0c12.jpg"
+                         alt="Outer Wilds" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">Научная фантастика</p>
+                        <h3>Outer Wilds</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2019</span></div>
+                        <a class="game-card__link" href="game.html?id=outer-wilds">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/bltea4768d1bbe3350e/6a8c902ddee884452dcba7d3/shop_product_feature_card_w3re_1.webp"
+                         alt="The Witcher 3" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">RPG · Открытый мир</p>
+                        <h3>The Witcher 3</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2015</span></div>
+                    
+                        <a class="game-card__link" href="game.html?id=the-witcher-3">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2806640/ss_8e21cf788a2fa57a061a4a7fb5143848e2ae8e99.1920x1080.jpg?t=1778598180"
+                         alt="The Talos Principle" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">Головоломка</p>
+                        <h3>The Talos Principle</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2014</span></div>
+                    
+                        <a class="game-card__link" href="game.html?id=the-talos-principle">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8bmKmkJ8vFN0j1Us9-rvm8fDtCgMJEtSIsZ2_q0oFj_ynkKxW34ooxp0&s=10"
+                         alt="Minecraft" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">Выживание · Песочница</p>
+                        <h3>Minecraft</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2011</span></div>
+                    
+                        <a class="game-card__link" href="game.html?id=minecraft">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/ss_f3f6787d74739d3b2ec8a484b5c994b3d31ef325.1920x1080.jpg?t=1790187113"
+                         alt="Portal 2" loading="lazy"
+                         width="720" height="480">
+                    <div class="game-card__body">
+                        <p class="game-card__genre">Головоломка · Приключение</p>
+                        <h3>Portal 2</h3>
+                        <div class="game-card__meta"><span>Год выпуска: 2011</span></div>
+                    
+                        <a class="game-card__link" href="game.html?id=portal-2">Открыть игру <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Система оценивания -->
+        <section class="content-section" id="rating">
+            <div class="section-heading">
+                <p class="eyebrow">Шесть критериев</p>
+                <h2>Система оценивания</h2>
+            </div>
+
+            <div class="rating-layout">
+                <article class="info-card rating-content">
+                    <p>
+                        Каждая игра оценивается по шести независимым критериям.
+                        Все критерии имеют одинаковый вес, а итоговая оценка
+                        рассчитывается автоматически.
+                    </p>
+
+                    <dl class="rating-list">
+                        <dt>1. Эстетика</dt>
+                        <dd>Визуальный стиль, художественное оформление и дизайн игрового мира.</dd>
+
+                        <dt>2. Механика</dt>
+                        <dd>Игровые механики, управление и взаимодействие с игровым миром.</dd>
+
+                        <dt>3. История</dt>
+                        <dd>Сюжет, повествование, раскрытие персонажей и развитие событий.</dd>
+
+                        <dt>4. Технология</dt>
+                        <dd>Техническая реализация, производительность и оптимизация.</dd>
+
+                        <dt>5. Музыка</dt>
+                        <dd>Музыкальное сопровождение и звуковое оформление.</dd>
+
+                        <dt>6. Атмосфера / общее впечатление</dt>
+                        <dd>Эмоциональное восприятие игры и целостность игрового опыта.</dd>
+                    </dl>
+                </article>
+                <!-- Дополнительная информация в боковой области -->
+                <aside class="rating-sidebar">
+                    <h3>Как формируется общий рейтинг?</h3>
+                    <pre class="formula">Общий рейтинг =
+(Эстетика + Механика + 
+История + Технология + 
+Музыка + Атмосфера) / 6</pre>
+                    <p>Каждый критерий оценивается по шкале от <strong>1</strong> до <strong>10</strong>.</p>
+                </aside>
+            </div>
+
+            
+        </section>
+
+        <!-- Возможности сайта -->
+        <section class="content-section" id="features">
+            <div class="section-heading">
+                <p class="eyebrow">Инструменты платформы</p>
+                <h2>Возможности GameCompare</h2>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Оценка игр</h3>
+                    <p>Выставляй оценки по шести критериям и получай общий рейтинг.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3><a href="comparison.html">Сравнение</a></h3>
+                    <p>Сопоставляй несколько игровых проектов и их характеристики.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3><a href="tierlist.html">Тир-листы</a></h3>
+                    <p>Создавай собственные рейтинги и распределяй игры по уровням.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3><a href="tournament.html">Турниры</a></h3>
+                    <p>Организуй игровые турниры и определяй победителей.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Минималистичный подвал сайта -->
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a class="logo" href="#top" aria-label="GameCompare — на главную">
+                    GAME<span>COMPARE</span>
+                </a>
+                <p>Платформа для оценки и сравнения компьютерных игр.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="#about">О проекте</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="comparison.html">Сравнение</a>
+                <a href="tierlist.html">Тир-листы</a>
+                <a href="tournament.html">Турниры</a>
+                <a href="#rating">Оценивание</a>
+                <a href="#features">Возможности</a>
+            </nav>
+
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="js/games.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

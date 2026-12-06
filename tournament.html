@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Создавайте игровые турниры, выбирайте победителей и изучайте статистику GameCompare.">
+    <title>Турниры — GameCompare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tournament.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">GAME<span>COMPARE</span></a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию"><span class="burger__line"></span></label>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html#about">О проекте</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="tierlist.html">Тир-листы</a></li>
+                    <li><a href="tournament.html" aria-current="page">Турниры</a></li>
+                    <li><a href="index.html#rating">Оценивание</a></li>
+                    <li><a href="index.html#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container tournament-page">
+        <section class="tournament-intro" aria-labelledby="tournament-title">
+            <p class="eyebrow">Выбери лучших из лучших</p>
+            <h1 id="tournament-title">Игровые <span>турниры</span></h1>
+            <p class="tournament-lead">Составляй турнир из любимых игр, выбирай победителей пар и смотри, кто займёт первое место по итогам нескольких прохождений.</p>
+        </section>
+
+        <section class="tournament-manager" aria-label="Управление турнирами">
+            <div class="tournament-manager__select">
+                <label for="tournament-select">Мои турниры</label>
+                <select id="tournament-select" aria-label="Выбрать турнир"></select>
+            </div>
+            <div class="tournament-manager__actions">
+                <button class="tournament-button tournament-button--primary" id="tournament-create" type="button">＋ Создать турнир</button>
+                <button class="tournament-button tournament-button--quiet" id="tournament-rename" type="button" disabled>Переименовать</button>
+                <button class="tournament-button tournament-button--danger" id="tournament-delete" type="button" disabled>Удалить</button>
+            </div>
+        </section>
+
+        <section class="tournament-create-panel" id="tournament-create-panel" hidden aria-labelledby="create-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Новая подборка</p>
+                    <h2 id="create-title">Создание турнира</h2>
+                </div>
+                <button class="tournament-icon-button" id="tournament-create-close" type="button" aria-label="Закрыть форму">×</button>
+            </div>
+            <label class="tournament-field" for="tournament-name">Название турнира
+                <input id="tournament-name" type="text" maxlength="60" placeholder="Например, Лучшие игры всех времён" autocomplete="off">
+            </label>
+            <div class="participant-heading">
+                <div>
+                    <h3>Участники</h3>
+                    <p>Выбери 2, 4, 8 или 16 игр. После создания состав нельзя изменить.</p>
+                </div>
+                <span class="participant-counter" id="participant-counter" aria-live="polite">0 / 16</span>
+            </div>
+            <div class="participant-picker" id="participant-picker"></div>
+            <p class="tournament-feedback" id="create-feedback" role="status" aria-live="polite"></p>
+            <div class="tournament-form-actions">
+                <button class="tournament-button tournament-button--primary" id="tournament-save" type="button">Сохранить турнир</button>
+                <button class="tournament-button tournament-button--quiet" id="tournament-cancel" type="button">Отмена</button>
+            </div>
+        </section>
+
+        <section class="tournament-empty" id="tournament-empty" hidden>
+            <div class="empty-mark">GC</div>
+            <h2>Пока нет турниров</h2>
+            <p>Создай первый турнир и выбери игры, которые будут бороться за первое место.</p>
+            <button class="tournament-button tournament-button--primary" id="tournament-empty-create" type="button">Создать первый турнир</button>
+        </section>
+
+        <div id="tournament-content" hidden>
+            <section class="tournament-overview" aria-labelledby="current-tournament-name">
+                <div class="tournament-overview__heading">
+                    <div>
+                        <p class="eyebrow">Текущий турнир</p>
+                        <h2 id="current-tournament-name">—</h2>
+                        <p class="tournament-subtitle" id="tournament-subtitle"></p>
+                    </div>
+                    <span class="tournament-status" id="tournament-status">Готов к началу</span>
+                </div>
+                <div class="tournament-participants" id="tournament-participants"></div>
+            </section>
+
+            <section class="attempt-choice" id="attempt-choice" hidden aria-labelledby="attempt-choice-title">
+                <p class="eyebrow">Есть незавершённое прохождение</p>
+                <h2 id="attempt-choice-title">Продолжить турнир?</h2>
+                <p>Можно вернуться к сохранённому матчу или начать заново. При перезапуске текущий прогресс будет удалён и не попадёт в историю.</p>
+                <div class="tournament-form-actions">
+                    <button class="tournament-button tournament-button--primary" id="attempt-resume" type="button">Продолжить</button>
+                    <button class="tournament-button tournament-button--quiet" id="attempt-restart" type="button">Начать заново</button>
+                </div>
+            </section>
+
+            <section class="tournament-ready" id="tournament-ready" hidden>
+                <div>
+                    <p class="eyebrow">Все участники на месте</p>
+                    <h2>Готов определить победителя?</h2>
+                    <p>Система случайным образом распределит игры по парам. Твой выбор будет сохраняться после каждого матча.</p>
+                </div>
+                <button class="tournament-button tournament-button--primary" id="attempt-start" type="button">Начать турнир</button>
+            </section>
+
+            <section class="match-arena" id="match-arena" hidden aria-labelledby="match-title">
+                <div class="match-arena__heading">
+                    <div>
+                        <p class="eyebrow" id="match-round">Раунд 1</p>
+                        <h2 id="match-title">Выбери победителя</h2>
+                    </div>
+                    <span class="match-counter" id="match-counter">Матч 1</span>
+                </div>
+                <p class="match-instruction">Нажми на карточку игры, которая должна пройти в следующий раунд.</p>
+                <div class="match-options" id="match-options"></div>
+            </section>
+
+            <section class="tournament-champion" id="tournament-champion" hidden aria-labelledby="champion-title">
+                <p class="eyebrow">Турнир завершён</p>
+                <h2 id="champion-title">Победитель определён</h2>
+                <div id="champion-card"></div>
+                <p class="champion-note">Результат сохранён в истории. Можно запустить новое прохождение этого же турнира.</p>
+                <button class="tournament-button tournament-button--primary" id="attempt-again" type="button">Пройти ещё раз</button>
+            </section>
+
+            <section class="tournament-history" aria-labelledby="history-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Прошлые прохождения</p>
+                        <h2 id="history-title">История турнира</h2>
+                    </div>
+                    <span class="section-count" id="history-count">0 попыток</span>
+                </div>
+                <div class="history-list" id="history-list"></div>
+            </section>
+
+            <section class="tournament-statistics" aria-labelledby="statistics-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Сводные результаты</p>
+                        <h2 id="statistics-title">Статистика игр</h2>
+                    </div>
+                    <span class="section-count" id="statistics-count">0 завершённых попыток</span>
+                </div>
+                <div class="statistics-table-wrap">
+                    <table class="statistics-table">
+                        <thead><tr><th scope="col">Место</th><th scope="col">Игра</th><th scope="col">Среднее место</th><th scope="col">Победы</th><th scope="col">Вторые места</th></tr></thead>
+                        <tbody id="statistics-body"></tbody>
+                    </table>
+                </div>
+                <p class="statistics-note">Среднее место рассчитывается только по завершённым попыткам. Чем меньше значение, тем выше позиция игры.</p>
+            </section>
+        </div>
+        <p class="tournament-feedback tournament-feedback--global" id="tournament-feedback" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand"><a class="logo" href="index.html#top">GAME<span>COMPARE</span></a><p>Платформа для оценки и сравнения компьютерных игр.</p></div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html#about">О проекте</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="comparison.html">Сравнение</a>
+                <a href="tierlist.html">Тир-листы</a>
+                <a href="tournament.html" aria-current="page">Турниры</a>
+                <a href="index.html#rating">Оценивание</a>
+                <a href="index.html#features">Возможности</a>
+            </nav>
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="js/games.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/tournament.js" defer></script>
+</body>
+</html>

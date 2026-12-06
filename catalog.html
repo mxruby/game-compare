@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог компьютерных игр GameCompare: поиск, фильтрация и изучение игровых проектов.">
+    <title>Каталог игр — GameCompare</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="catalog.css">
+</head>
+
+<body id="top">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">
+                GAME<span>COMPARE</span>
+            </a>
+
+            <input class="menu-toggle" type="checkbox" id="menu-toggle"
+                   aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию">
+                <span class="burger__line"></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html#about">О проекте</a></li>
+                    <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="tierlist.html">Тир-листы</a></li>
+                    <li><a href="tournament.html">Турниры</a></li>
+                    <li><a href="index.html#rating">Оценивание</a></li>
+                    <li><a href="index.html#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container catalog-page">
+        <section class="catalog-intro" aria-labelledby="catalog-title">
+            <div>
+                <p class="eyebrow">Коллекция GameCompare</p>
+                <h1 id="catalog-title">Каталог <span>игр</span></h1>
+                <p class="catalog-lead">
+                    Изучай игровые миры, находи новые впечатления и выбирай проекты,
+                    которые хочется пройти.
+                </p>
+            </div>
+        </section>
+
+        <div class="catalog-layout">
+            <aside class="catalog-sidebar" aria-labelledby="filter-title">
+                <div class="filter-heading">
+                    <p class="eyebrow">Настрой поиск</p>
+                    <h2 id="filter-title">Фильтры</h2>
+                </div>
+
+                <form class="catalog-filter" id="catalog-filter">
+                    <div class="filter-field filter-field--wide">
+                        <label for="game-search">Название игры</label>
+                        <input type="search" id="game-search" name="search"
+                               placeholder="Например, Outer Wilds" autocomplete="off">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="genre">Жанр</label>
+                        <select id="genre" name="genre">
+                            <option value="">Любой жанр</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="year">Год выхода</label>
+                        <select id="year" name="year">
+                            <option value="">Любой период</option>
+                            <option value="2020">2020 и новее</option>
+                            <option value="2015">2015–2019</option>
+                            <option value="2010">2010–2014</option>
+                            <option value="2000">До 2010</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="rating">Минимальный рейтинг</label>
+                        <select id="rating" name="rating">
+                            <option value="">Любой рейтинг</option>
+                            <option value="1">От 1.0</option>
+                            <option value="2">От 2.0</option>
+                            <option value="3">От 3.0</option>
+                            <option value="4">От 4.0</option>
+                            <option value="5">От 5.0</option>
+                            <option value="6">От 6.0</option>
+                            <option value="7">От 7.0</option>
+                            <option value="8">От 8.0</option>
+                            <option value="9">От 9.0</option>
+                            <option value="10">От 10.0</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="filter-field filter-platforms">
+                        <legend>Платформы</legend>
+                        <label class="filter-check"><input type="checkbox" name="platform" value="pc"> <span>PC</span></label>
+                        <label class="filter-check"><input type="checkbox" name="platform" value="playstation"> <span>PlayStation</span></label>
+                        <label class="filter-check"><input type="checkbox" name="platform" value="xbox"> <span>Xbox</span></label>
+                        <label class="filter-check"><input type="checkbox" name="platform" value="nintendo-switch"> <span>Nintendo Switch</span></label>
+                    </fieldset>
+
+                    <div class="filter-field filter-field--wide">
+                        <label for="sort">Сортировка</label>
+                        <select id="sort" name="sort">
+                            <option value="name">По названию</option>
+                            <option value="year">По году выхода (сначала новые)</option>
+                            <option value="rating-desc">По рейтингу (сначала выше)</option>
+                            <option value="rating-asc">По рейтингу (сначала ниже)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="filter-button filter-button--primary" type="submit">Применить</button>
+                        <button class="filter-button filter-button--secondary" type="reset">Сбросить</button>
+                    </div>
+                    <p class="filter-note">Рейтинг и отзывы сохраняются локально в этом браузере и не синхронизируются с другими устройствами.</p>
+                </form>
+            </aside>
+
+            <section class="catalog-results" aria-labelledby="results-title">
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow">Подборка редакции</p>
+                        <h2 id="results-title">Найди свою игру</h2>
+                    </div>
+                    <div class="results-heading__actions">
+                        <span class="results-count" id="results-count" aria-live="polite">20 из 20 игр</span>
+                        <a class="button-link" href="comparison.html">Перейти к сравнению</a>
+                    </div>
+                </div>
+
+                <div class="catalog-grid" id="catalog-grid" aria-label="Игры каталога">
+                    <p class="catalog-loading">Загружаем каталог…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">
+                    GAME<span>COMPARE</span>
+                </a>
+                <p>Платформа для оценки и сравнения компьютерных игр.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html#about">О проекте</a>
+                <a href="catalog.html" aria-current="page">Каталог</a>
+                <a href="comparison.html">Сравнение</a>
+                <a href="tierlist.html">Тир-листы</a>
+                <a href="tournament.html">Турниры</a>
+                <a href="index.html#rating">Оценивание</a>
+                <a href="index.html#features">Возможности</a>
+            </nav>
+
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="js/games.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+</body>
+</html>

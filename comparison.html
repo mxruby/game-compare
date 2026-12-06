@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сравнение характеристик и пользовательских оценок компьютерных игр GameCompare.">
+    <title>Сравнение игр — GameCompare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="comparison.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">GAME<span>COMPARE</span></a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию"><span class="burger__line"></span></label>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html#about">О проекте</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="comparison.html" aria-current="page">Сравнение</a></li>
+                    <li><a href="tierlist.html">Тир-листы</a></li>
+                    <li><a href="tournament.html">Турниры</a></li>
+                    <li><a href="index.html#rating">Оценивание</a></li>
+                    <li><a href="index.html#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container comparison-page">
+        <section class="comparison-intro">
+            <p class="eyebrow">Анализ игровых проектов</p>
+            <h1>Сравнение <span>игр</span></h1>
+            <p class="comparison-lead">Выбери до четырёх игр и сопоставь их характеристики и оценки сообщества.</p>
+        </section>
+
+        <section class="comparison-picker info-card" aria-labelledby="picker-title">
+            <div class="comparison-section-heading">
+                <div>
+                    <p class="eyebrow">Формирование подборки</p>
+                    <h2 id="picker-title">Добавить игру</h2>
+                </div>
+                <span class="comparison-counter" id="comparison-counter" aria-live="polite">0 / 4</span>
+            </div>
+            <div class="comparison-picker__controls">
+                <label class="comparison-select-wrap" for="game-picker">
+                    <span>Выбери игру из каталога</span>
+                    <select id="game-picker">
+                        <option value="">Загружаем список игр…</option>
+                    </select>
+                </label>
+                <button class="comparison-button comparison-button--primary" id="add-game-button" type="button">Добавить игру</button>
+            </div>
+            <p class="comparison-feedback" id="comparison-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="comparison-results" aria-labelledby="results-title">
+            <div class="comparison-section-heading comparison-results__heading">
+                <div>
+                    <p class="eyebrow">Сопоставление</p>
+                    <h2 id="results-title">Текущий состав</h2>
+                </div>
+                <button class="comparison-button comparison-button--quiet" id="clear-comparison-button" type="button" disabled>Очистить сравнение</button>
+            </div>
+
+            <div class="comparison-empty info-card" id="comparison-empty">
+                <span class="comparison-empty__mark" aria-hidden="true">＋</span>
+                <h3>Пока нечего сравнивать</h3>
+                <p>Добавь первую игру с помощью списка выше. Можно выбрать не более четырёх проектов.</p>
+                <a class="button-link" href="catalog.html">Перейти в каталог</a>
+            </div>
+
+            <div class="comparison-table-wrap" id="comparison-table-wrap" hidden>
+                <table class="comparison-table" id="comparison-table">
+                    <caption class="visually-hidden">Сравнение характеристик и рейтингов выбранных игр</caption>
+                    <tbody id="comparison-table-body"></tbody>
+                </table>
+            </div>
+            <p class="comparison-note">Рейтинги рассчитываются по отзывам, сохранённым в LocalStorage этого браузера. Игры без отзывов не получают фиктивную оценку.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a class="logo" href="index.html#top">GAME<span>COMPARE</span></a>
+                <p>Платформа для оценки и сравнения компьютерных игр.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html#about">О проекте</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="comparison.html" aria-current="page">Сравнение</a>
+                <a href="tierlist.html">Тир-листы</a>
+                <a href="tournament.html">Турниры</a>
+                <a href="index.html#rating">Оценивание</a>
+                <a href="index.html#features">Возможности</a>
+            </nav>
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/games.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/comparison.js" defer></script>
+</body>
+</html>

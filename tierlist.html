@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Создавайте собственные тир-листы компьютерных игр GameCompare.">
+    <title>Тир-листы — GameCompare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tierlist.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">GAME<span>COMPARE</span></a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию"><span class="burger__line"></span></label>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html#about">О проекте</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="tierlist.html" aria-current="page">Тир-листы</a></li>
+                    <li><a href="tournament.html">Турниры</a></li>
+                    <li><a href="index.html#rating">Оценивание</a></li>
+                    <li><a href="index.html#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container tierlist-page">
+        <section class="tierlist-intro" aria-labelledby="tierlist-title">
+            <p class="eyebrow">Твоя игровая иерархия</p>
+            <h1 id="tierlist-title">Конструктор <span>тир-листов</span></h1>
+            <p class="tierlist-lead">Распределяй игры по уровням от S до F, создавай отдельные подборки и возвращайся к ним в любое время.</p>
+        </section>
+
+        <section class="tierlist-manager" aria-label="Управление тир-листами">
+            <div class="tierlist-manager__select">
+                <label for="tierlist-select">Мои тир-листы</label>
+                <select id="tierlist-select" aria-label="Выбрать тир-лист"></select>
+            </div>
+            <div class="tierlist-manager__actions">
+                <button class="tier-button tier-button--primary" id="tierlist-create" type="button">＋ Новый тир-лист</button>
+                <button class="tier-button tier-button--quiet" id="tierlist-delete" type="button">Удалить</button>
+            </div>
+        </section>
+
+        <section class="tierlist-workspace" aria-labelledby="current-tierlist-name">
+            <div class="tierlist-heading">
+                <div>
+                    <p class="eyebrow">Редактирование подборки</p>
+                    <div class="tierlist-name-editor">
+                        <h2 id="current-tierlist-name" tabindex="0" title="Нажмите, чтобы переименовать">Мой тир-лист</h2>
+                        <button class="tier-icon-button" id="tierlist-rename" type="button" aria-label="Переименовать тир-лист" title="Переименовать">✎</button>
+                    </div>
+                    <p class="tierlist-hint">Нажми на название, чтобы изменить его. Изменения сохраняются автоматически.</p>
+                </div>
+                <p class="tierlist-progress" id="tierlist-progress" aria-live="polite">0 из 20 распределено</p>
+            </div>
+
+            <div class="tier-rows" id="tier-rows" aria-label="Уровни тир-листа"></div>
+
+            <section class="unassigned-section" aria-labelledby="unassigned-title">
+                <div class="unassigned-heading">
+                    <div>
+                        <p class="eyebrow">Остались без уровня</p>
+                        <h2 id="unassigned-title">Нераспределённые игры</h2>
+                    </div>
+                    <span class="unassigned-count" id="unassigned-count">0</span>
+                </div>
+                <p class="unassigned-description">Перетащи игру в нужный уровень или воспользуйся кнопкой «Переместить» на карточке.</p>
+                <div class="game-pool" id="unassigned-games" data-drop-zone="unassigned"></div>
+            </section>
+            <p class="tierlist-feedback" id="tierlist-feedback" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand"><a class="logo" href="index.html#top">GAME<span>COMPARE</span></a><p>Платформа для оценки и сравнения компьютерных игр.</p></div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html#about">О проекте</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="comparison.html">Сравнение</a>
+                <a href="tierlist.html" aria-current="page">Тир-листы</a>
+                <a href="tournament.html">Турниры</a>
+                <a href="index.html#rating">Оценивание</a>
+                <a href="index.html#features">Возможности</a>
+            </nav>
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="js/games.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/tierlist.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Страница игры GameCompare: характеристики, пользовательские оценки и отзывы.">
+    <title>Страница игры — GameCompare</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html#top" aria-label="GameCompare — на главную">GAME<span>COMPARE</span></a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Открыть или закрыть меню">
+            <label class="burger" for="menu-toggle" aria-label="Переключить навигацию"><span class="burger__line"></span></label>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="index.html#about">О проекте</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="comparison.html">Сравнение</a></li>
+                    <li><a href="tierlist.html">Тир-листы</a></li>
+                    <li><a href="tournament.html">Турниры</a></li>
+                    <li><a href="index.html#rating">Оценивание</a></li>
+                    <li><a href="index.html#features">Возможности</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container game-page" id="game-page">
+        <div class="game-loading" id="game-loading" role="status">Загружаем страницу игры…</div>
+        <div id="game-content" hidden>
+            <section class="game-hero">
+                <div class="game-hero__content">
+                    <p class="eyebrow" id="game-eyebrow">Карточка игры</p>
+                    <h1 id="game-title"></h1>
+                    <p class="game-lead" id="game-lead"></p>
+                    <div class="game-meta" id="game-meta"></div>
+                    <a class="button-link" href="#review">Оценить игру</a>
+                </div>
+                <div class="game-cover-wrap">
+                    <img class="game-cover" id="game-cover" src="" alt="">
+                </div>
+            </section>
+
+            <section class="content-section game-section" id="about-game">
+                <div class="section-heading"><p class="eyebrow">Об игре</p><h2>Описание</h2></div>
+                <article class="info-card game-description" id="game-description"></article>
+            </section>
+
+            <section class="content-section game-section" id="game-specs">
+                <div class="section-heading"><p class="eyebrow">Краткая информация</p><h2>Характеристики игры</h2></div>
+                <dl class="game-specs info-card" id="game-specs-list"></dl>
+            </section>
+
+            <section class="content-section game-section" id="game-rating-section">
+                <div class="section-heading"><p class="eyebrow">Оценки сообщества этого браузера</p><h2>Рейтинг игры</h2></div>
+                <div class="rating-overview info-card">
+                    <div class="rating-overview__total">
+                        <span class="rating-overview__label">Средний рейтинг</span>
+                        <strong id="average-overall">Нет оценки</strong>
+                        <span id="rating-count" class="field-hint">Пока нет отзывов</span>
+                    </div>
+                    <div class="criteria-average" id="criteria-average" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="content-section game-section review-section" id="review">
+                <div class="section-heading"><p class="eyebrow">Мнение игрока</p><h2 id="review-form-title">Оценка и отзыв</h2></div>
+                <p class="review-intro">Оставь отзыв об игре и оцени её по шести критериям. Можно добавить несколько отзывов или изменить и удалить свои записи на этом устройстве.</p>
+                <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+
+                <form class="review-form" id="review-form">
+                    <input type="hidden" id="editing-review-id" value="">
+                    <fieldset class="form-fieldset">
+                        <legend>Об авторе</legend>
+                        <div class="form-field">
+                            <label for="player-name">Игровой псевдоним <span class="field-hint">(необязательно)</span></label>
+                            <input type="text" id="player-name" name="player-name" placeholder="Например, Космический странник" minlength="2" maxlength="40" autocomplete="nickname">
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Впечатления от игры</legend>
+                        <fieldset class="rating-fieldset">
+                            <legend>Оценка по критериям</legend>
+                            <div class="rating-slider-grid">
+                                <div class="range-field"><label for="aesthetic">Эстетика</label><div class="range-control"><span>1</span><input type="range" id="aesthetic" name="aesthetic" min="1" max="10" step="1" value="5"><output for="aesthetic" id="aesthetic-value">5</output><span>10</span></div></div>
+                                <div class="range-field"><label for="mechanics">Механика</label><div class="range-control"><span>1</span><input type="range" id="mechanics" name="mechanics" min="1" max="10" step="1" value="5"><output for="mechanics" id="mechanics-value">5</output><span>10</span></div></div>
+                                <div class="range-field"><label for="story">История</label><div class="range-control"><span>1</span><input type="range" id="story" name="story" min="1" max="10" step="1" value="5"><output for="story" id="story-value">5</output><span>10</span></div></div>
+                                <div class="range-field"><label for="technology">Технология</label><div class="range-control"><span>1</span><input type="range" id="technology" name="technology" min="1" max="10" step="1" value="5"><output for="technology" id="technology-value">5</output><span>10</span></div></div>
+                                <div class="range-field"><label for="music">Музыка</label><div class="range-control"><span>1</span><input type="range" id="music" name="music" min="1" max="10" step="1" value="5"><output for="music" id="music-value">5</output><span>10</span></div></div>
+                                <div class="range-field"><label for="atmosphere">Атмосфера / общее впечатление</label><div class="range-control"><span>1</span><input type="range" id="atmosphere" name="atmosphere" min="1" max="10" step="1" value="5"><output for="atmosphere" id="atmosphere-value">5</output><span>10</span></div></div>
+                            </div>
+                            <small class="field-hint">Перемести ползунок, чтобы выбрать целую оценку от 1 до 10.</small>
+                            <div class="form-live-overall">Твоя общая оценка: <strong id="form-overall">5.00</strong> / 10</div>
+                        </fieldset>
+
+                        <div class="form-field review-text-field">
+                            <label for="review-text">Текст отзыва</label>
+                            <textarea id="review-text" name="review-text" cols="50" rows="6" minlength="20" maxlength="1000" placeholder="Расскажи, что особенно запомнилось…" required></textarea>
+                            <small class="field-hint">От 20 до 1000 символов.</small>
+                        </div>
+                        <div class="form-field">
+                            <span class="field-label">Рекомендуешь игру другим?</span>
+                            <div class="choice-list">
+                                <label class="choice-item" for="recommend-yes"><input type="radio" id="recommend-yes" name="recommend" value="yes" checked> Да, определённо</label>
+                                <label class="choice-item" for="recommend-no"><input type="radio" id="recommend-no" name="recommend" value="no"> Нет</label>
+                                <label class="choice-item" for="recommend-maybe"><input type="radio" id="recommend-maybe" name="recommend" value="maybe"> Зависит от игрока</label>
+                            </div>
+                        </div>
+                        <label class="choice-item consent-item" for="spoilers"><input type="checkbox" id="spoilers" name="spoilers" value="yes"> В отзыве могут содержаться спойлеры</label>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button class="form-button form-button-primary" id="save-review-button" type="submit">Опубликовать отзыв</button>
+                        <button class="form-button form-button-secondary" id="cancel-edit-button" type="button" hidden>Отменить редактирование</button>
+                        <button class="form-button form-button-secondary" type="reset">Очистить форму</button>
+                    </div>
+                    <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="content-section game-section reviews-section" id="reviews">
+                <div class="section-heading"><p class="eyebrow">Впечатления игроков</p><h2>Отзывы</h2></div>
+                <div class="reviews-list" id="reviews-list" aria-live="polite"><p class="reviews-empty">Пока никто не оставил отзыв. Будь первым!</p></div>
+            </section>
+        </div>
+        <section class="game-error" id="game-error" hidden>
+            <p class="eyebrow">GameCompare</p><h1 id="game-error-title">Страница недоступна</h1>
+            <p id="game-error-text">Не удалось загрузить игру.</p>
+            <a class="button-link" href="catalog.html">Перейти в каталог</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand"><a class="logo" href="index.html#top">GAME<span>COMPARE</span></a><p>Платформа для оценки и сравнения компьютерных игр.</p></div>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="index.html#about">О проекте</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="comparison.html">Сравнение</a>
+                <a href="tierlist.html">Тир-листы</a>
+                <a href="tournament.html">Турниры</a>
+                <a href="index.html#rating">Оценивание</a>
+                <a href="index.html#features">Возможности</a>
+            </nav>
+            <p class="copyright">&copy; 2026 GameCompare. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="js/games.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/game.js" defer></script>
+</body>
+</html>
